@@ -45,6 +45,7 @@ export function TimeIndicator(props) {
 				break;
 			}
 		}
+		if (!leftestButton) return;
 		const right = parseInt(window.getComputedStyle(leftestButton).right) + leftestButton.clientWidth + 15;
 		setRightOffset(right);
 	}
@@ -53,6 +54,8 @@ export function TimeIndicator(props) {
 		const observer = new MutationObserver(() => {
 			calcRightOffset();
 		});
+		// Restore the native offset when leaving the title bar or entering lyrics.
+		observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 		if (parentDOM.querySelector('.brt')) observer.observe(parentDOM.querySelector('.brt'), { childList: true });
 		if (parentDOM.querySelector('.speed')) observer.observe(parentDOM.querySelector('.speed'), { childList: true });
 		return () => {

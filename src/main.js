@@ -1,4 +1,5 @@
 import './styles.scss';
+import { initTitlePlayer } from './title-player.js';
 import './dynamic-theme.scss'
 import './refined-now-playing-accent-color-compatibility.scss'
 import './ripple.js'
@@ -650,6 +651,8 @@ plugin.onLoad(async (p) => {
 	// observer theme change
 	new MutationObserver(() => { overrideNCMCSS('pri-skin-gride'); }).observe(document.getElementById('pri-skin-gride'), { attributes: true });
 	new MutationObserver(() => { overrideNCMCSS('skin_default'); }).observe(document.getElementById('skin_default'), { attributes: true });
+
+	waitForElement('header.g-hd', initTitlePlayer);
 
 	// init setting menu
 	waitForElement('header .m-tool .user', (dom) => {

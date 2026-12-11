@@ -149,7 +149,7 @@ class MDSettings extends React.Component {
 						<label for="md-disable-new-ui" className="md-checkbox-label">禁用新 UI</label>
 					</div>
 					<div className="md-checkbox-wrapper">
-						<input id="md-floating-bottombar" type="checkbox" className="md-checkbox" checked={ this.state.floatingBottombar } onChange={ (e) => {
+						<input id="md-floating-bottombar" disabled={ this.state.bottombarAtTop } type="checkbox" className="md-checkbox" checked={ this.state.floatingBottombar } onChange={ (e) => {
 							this.setState({ floatingBottombar: e.target.checked });
 							if (e.target.checked) {
 								document.body.classList.add('floating-bottombar');
@@ -167,7 +167,7 @@ class MDSettings extends React.Component {
 							document.body.classList.toggle('bottombar-at-top', checked);
 							setSetting('bottombar-at-top', checked);
 						}} />
-						<label htmlFor="md-bottombar-at-top" className="md-checkbox-label">底栏置顶</label>
+						<label htmlFor="md-bottombar-at-top" className="md-checkbox-label">播放栏嵌入标题栏</label>
 					</div>
 					<div className="md-checkbox-wrapper md-transparent-framework-switch">
 						<input id="md-transparent-framework" type="checkbox" className="md-checkbox" checked={ this.state.transparentFramework } onChange={ (e) => {

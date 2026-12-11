@@ -2828,7 +2828,7 @@ body:not(.ignore-now-playing).refined-now-playing {
 }
 
 // FLOATING BOTTOM BAR
-body.floating-bottombar:not(.mq-playing) {
+body.floating-bottombar:not(.bottombar-at-top):not(.mq-playing) {
 	--bottombar-width: min(calc(100vw - 60px), 1500px);
 	--bottombar-elevation: 15px;
 	#main-player, .m-player-fm {
@@ -2869,55 +2869,8 @@ body.floating-bottombar:not(.mq-playing) {
 	.g-sd {
 		bottom: 0;
 	}
-	&:not(.bottombar-at-top) {
-		.g-sd .m-nav, .g-mn {
-			padding-bottom: calc(var(--bottombar-elevation) + var(--bottombar-height) + 10px);
-		}
-	}
-}
-
-// Keep the window controls above the player and the full-screen lyrics layout intact.
-body.material-you-theme.bottombar-at-top:not(.mq-playing) {
-	--md-player-top: calc(60px + var(--bottombar-elevation, 0px));
-	--md-content-top: calc(var(--md-player-top) + var(--bottombar-height) + var(--bottombar-elevation, 0px));
-
-	#main-player, .m-player-fm {
-		top: var(--md-player-top);
-		bottom: auto;
-		.prg {
-			position: absolute;
-			top: 0 !important;
-			bottom: auto;
-		}
-		.prg-spk {
-			top: calc(var(--bottombar-height) / 2 + 18px);
-			bottom: auto;
-			transform-origin: top;
-		}
-		.j-brtlist, .speedlist, .list .m-queuenotify {
-			top: 100%;
-			bottom: auto;
-			transform-origin: top;
-		}
-	}
-	.m-pinfo {
-		top: calc(var(--md-player-top) + 6px);
-		bottom: auto;
-	}
-	.g-sd, .g-mn {
-		// Override the logo and background layout variants.
-		top: var(--md-content-top) !important;
-		bottom: 0 !important;
-		margin-bottom: 0;
-	}
-	.g-sd .m-nav {
-		padding-top: 0;
-	}
-	> .m-playlist {
-		top: var(--md-content-top);
-		bottom: auto;
-		max-height: calc(100vh - var(--md-content-top));
-		border-radius: 0 0 0 16px;
+	.g-sd .m-nav, .g-mn {
+		padding-bottom: calc(var(--bottombar-elevation) + var(--bottombar-height) + 10px);
 	}
 }
 
