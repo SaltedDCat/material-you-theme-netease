@@ -14,6 +14,7 @@ class MDSettings extends React.Component {
 			hideNCMLogo: false,
 			disableNewUI: false,
 			floatingBottombar: false,
+			bottombarAtTop: false,
 			transparentFramework: false,
 			customPreset: JSON.parse(getSetting('custom-scheme', JSON.stringify({
 				'primary': [189, 230, 251],
@@ -34,6 +35,7 @@ class MDSettings extends React.Component {
 			hideNCMLogo: getSetting('hide-ncm-logo', false),
 			disableNewUI: getSetting('disable-new-ui', false),
 			floatingBottombar: getSetting('floating-bottombar', false),
+			bottombarAtTop: getSetting('bottombar-at-top', false),
 			transparentFramework: getSetting('transparent-framework', false)
 		});
 	}
@@ -157,6 +159,15 @@ class MDSettings extends React.Component {
 							setSetting('floating-bottombar', e.target.checked);
 						}} />
 						<label for="md-floating-bottombar" className="md-checkbox-label">悬浮底栏</label>
+					</div>
+					<div className="md-checkbox-wrapper">
+						<input id="md-bottombar-at-top" type="checkbox" className="md-checkbox" checked={ this.state.bottombarAtTop } onChange={ (e) => {
+							const checked = e.target.checked;
+							this.setState({ bottombarAtTop: checked });
+							document.body.classList.toggle('bottombar-at-top', checked);
+							setSetting('bottombar-at-top', checked);
+						}} />
+						<label htmlFor="md-bottombar-at-top" className="md-checkbox-label">底栏置顶</label>
 					</div>
 					<div className="md-checkbox-wrapper md-transparent-framework-switch">
 						<input id="md-transparent-framework" type="checkbox" className="md-checkbox" checked={ this.state.transparentFramework } onChange={ (e) => {
