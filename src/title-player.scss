@@ -132,15 +132,43 @@ body.material-you-theme.bottombar-at-top:not(.mq-playing) {
 	}
 
 	.m-pinfo {
-		--bottombar-height: 56px;
+		height: 44px;
 		z-index: 401;
 		top: 6px;
 		width: var(--md-controls-left);
 		padding-left: 6px;
 		overflow: hidden;
+
+		// Anchor the song row instead of translating by the assumed height of
+		// the client's preceding now-playing buttons.
+		.info {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			height: 100%;
+			transform: none;
+			> * { flex-shrink: 0; }
+		}
+		.bar {
+			display: flex;
+			align-items: center;
+			box-sizing: border-box;
+			height: 44px;
+			min-height: 0;
+			padding-top: 0;
+			padding-bottom: 0;
+		}
 		.cover, .cover img {
 			width: 40px;
 			height: 40px;
+		}
+		h3 {
+			margin: 0;
+			line-height: 20px;
+		}
+		.j-title:last-child {
+			margin-top: 0;
+			line-height: 17px;
 		}
 		h3 .title, .j-title:last-child {
 			max-width: calc(var(--md-controls-left) - 94px);
